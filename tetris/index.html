@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>테트리스 — Tetris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>TETRIS</h1>
+      <p class="subtitle">10 × 20 웹 테트리스</p>
+    </header>
+
+    <section class="layout">
+      <div class="board-wrap">
+        <canvas id="board" width="300" height="600" aria-label="테트리스 보드"></canvas>
+
+        <div id="overlay" class="overlay" hidden>
+          <div class="overlay-card">
+            <h2 id="overlay-title">게임 오버</h2>
+            <p id="overlay-text">최종 점수: 0</p>
+            <button id="btn-overlay-restart" type="button" class="btn primary">다시 시작</button>
+          </div>
+        </div>
+
+        <div id="pause-badge" class="pause-badge" hidden>일시정지 — P 키를 눌러 계속</div>
+      </div>
+
+      <aside class="panel">
+        <div class="card">
+          <h2>다음 블록</h2>
+          <canvas id="next" width="120" height="120" aria-label="다음 블록 미리보기"></canvas>
+        </div>
+
+        <div class="card stats">
+          <div class="stat">
+            <span class="label">점수</span>
+            <span id="score" class="value">0</span>
+          </div>
+          <div class="stat">
+            <span class="label">레벨</span>
+            <span id="level" class="value">1</span>
+          </div>
+          <div class="stat">
+            <span class="label">줄</span>
+            <span id="lines" class="value">0</span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="btn-restart" type="button" class="btn primary">재시작</button>
+          <button id="btn-pause" type="button" class="btn">일시정지 (P)</button>
+        </div>
+
+        <div class="card controls">
+          <h2>조작법</h2>
+          <ul>
+            <li><kbd>◀</kbd> <kbd>▶</kbd> 이동</li>
+            <li><kbd>▲</kbd> / <kbd>X</kbd> 시계 방향 회전</li>
+            <li><kbd>Z</kbd> 반시계 방향 회전</li>
+            <li><kbd>▼</kbd> 소프트 드롭 (눌러서 빠르게 내리기)</li>
+            <li><kbd>Space</kbd> 하드 드롭</li>
+            <li><kbd>P</kbd> 일시정지 / 계속</li>
+          </ul>
+          <p class="hint">보드 위를 클릭하면 키보드 입력 초점이 맞춰집니다.</p>
+        </div>
+
+        <div class="touch-controls" aria-label="모바일 조작">
+          <button type="button" data-action="left" aria-label="왼쪽">◀</button>
+          <button type="button" data-action="rotate" aria-label="회전">⟳</button>
+          <button type="button" data-action="right" aria-label="오른쪽">▶</button>
+          <button type="button" data-action="soft" aria-label="소프트 드롭">▼</button>
+          <button type="button" data-action="hard" aria-label="하드 드롭">내리기</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="game.js" defer></script>
+</body>
+</html>
