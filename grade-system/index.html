@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>학생 성적 관리 시스템</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#17203a; --muted:#667085; --line:#e2e7f0;
+    --blue:#2563eb; --blue-dark:#1d4ed8; --green:#15803d; --red:#dc2626;
+    --amber:#b45309; --radius:14px;
+    --shadow:0 1px 3px rgba(16,24,40,.08),0 4px 16px rgba(16,24,40,.05);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Noto Sans KR",sans-serif;}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 56px}
+  header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:20px}
+  h1{font-size:28px;margin:0 0 6px}
+  .subtitle{margin:0;color:var(--muted);font-size:14px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+  .stat .label{font-size:13px;color:var(--muted);margin-bottom:6px}
+  .stat .value{font-size:24px;font-weight:700}
+  .stat .sub{font-size:13px;color:var(--muted);margin-top:3px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:20px;margin-bottom:18px;box-shadow:var(--shadow)}
+  .card h2{font-size:18px;margin:0 0 4px}
+  .card .hint{font-size:13px;color:var(--muted);margin:0 0 14px}
+  .forms{display:grid;grid-template-columns:1fr 1.6fr;gap:18px}
+  form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  form.full-scores{grid-template-columns:1.2fr 1fr .7fr .7fr .7fr}
+  label{font-size:13px;font-weight:600;display:flex;flex-direction:column;gap:5px;color:#344054}
+  label.wide{grid-column:1/-1}
+  label .opt{font-weight:400;color:var(--muted)}
+  input,select{font:inherit;font-size:14px;padding:10px 11px;border:1px solid #cfd6e4;border-radius:9px;background:#fff;width:100%}
+  input:focus,select:focus{outline:2px solid #bfdbfe;border-color:var(--blue)}
+  .form-actions{grid-column:1/-1;display:flex;gap:8px;align-items:center}
+  button{font:inherit;font-size:14px;padding:9px 15px;border-radius:9px;border:1px solid transparent;cursor:pointer;background:var(--blue);color:#fff;font-weight:600}
+  button:hover{background:var(--blue-dark)}
+  button.secondary{background:#fff;color:var(--ink);border-color:#cfd6e4}
+  button.secondary:hover{background:#eef2ff}
+  button.danger{background:#fff;color:var(--red);border-color:#f3c2c2}
+  button.danger:hover{background:#fef2f2}
+  button.small{padding:6px 10px;font-size:13px;border-radius:8px}
+  .error{display:none;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;border-radius:9px;padding:9px 12px;font-size:13px;margin-bottom:12px}
+  .error.show{display:block}
+  .table-scroll{overflow-x:auto}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:760px}
+  th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}
+  th{background:#f8fafc;color:#344054;font-size:13px}
+  tr:hover td{background:#fbfcff}
+  td.num,th.num{text-align:right}
+  .rank{display:inline-flex;min-width:26px;height:26px;padding:0 6px;align-items:center;justify-content:center;
+    border-radius:999px;background:#eef2ff;color:var(--blue-dark);font-weight:700;font-size:13px}
+  .grade{font-weight:800;padding:3px 9px;border-radius:999px;font-size:13px;display:inline-block}
+  .g-A{background:#dcfce7;color:#166534}.g-B{background:#dbeafe;color:#1e40af}
+  .g-C{background:#fef3c7;color:#92400e}.g-D{background:#ffedd5;color:#9a3412}.g-F{background:#fee2e2;color:#991b1b}
+  .chips{display:flex;flex-wrap:wrap;gap:5px;white-space:normal;min-width:210px}
+  .chip{background:#f1f5f9;border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:12px;color:#344054}
+  .actions{display:flex;gap:6px}
+  .search-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+  .search-row input{max-width:320px}
+  .empty{padding:28px;text-align:center;color:var(--muted)}
+  .dist{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+  .dist .chip{font-size:13px;padding:5px 12px}
+  .bar-row{display:grid;grid-template-columns:70px 1fr 110px;gap:10px;align-items:center;font-size:13px;margin:7px 0}
+  .bar-track{background:#eef2f7;border-radius:999px;height:14px;overflow:hidden}
+  .bar-fill{background:linear-gradient(90deg,#60a5fa,#2563eb);height:100%;border-radius:999px}
+  .summary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .summary-grid .box{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14px}
+  .summary-grid .box b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:4px}
+  footer{color:var(--muted);font-size:12px;text-align:center;margin-top:8px;line-height:1.7}
+  @media (max-width:900px){
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .forms{grid-template-columns:1fr}
+    form.full-scores{grid-template-columns:1fr 1fr}
+    .summary-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>학생 성적 관리 시스템</h1>
+      <p class="subtitle">과목별 중간·기말·과제 점수를 입력하면 총점·평균·학점·석차와 통계가 자동으로 계산됩니다.</p>
+    </div>
+    <div class="toolbar">
+      <button type="button" class="secondary" id="resetSamplesBtn">샘플 데이터 복원</button>
+    </div>
+  </header>
+
+  <!-- 통계 카드 -->
+  <section class="stats">
+    <div class="stat"><div class="label">학생 수</div><div class="value" id="statStudentCount">-</div><div class="sub" id="statSubjectCount">-</div></div>
+    <div class="stat"><div class="label">전체 평균</div><div class="value" id="statClassAverage">-</div><div class="sub" id="statMedian">-</div></div>
+    <div class="stat"><div class="label">최고 학생 (1위)</div><div class="value" id="statHighest" style="font-size:20px">-</div><div class="sub" id="statHighestSub">-</div></div>
+    <div class="stat"><div class="label">합격률 (평균 60 이상)</div><div class="value" id="statPassRate">-</div><div class="sub" id="statPassCount">-</div></div>
+  </section>
+
+  <div class="error" id="formError" role="alert"></div>
+
+  <div class="forms">
+    <!-- 학생 추가/수정 -->
+    <section class="card">
+      <h2 id="studentFormTitle">학생 추가</h2>
+      <p class="hint">학번이 중복되면 추가되지 않습니다.</p>
+      <form id="studentForm">
+        <label>학번 <span class="opt">(필수)</span><input id="studentIdInput" required placeholder="예: 2026006" autocomplete="off"></label>
+        <label>이름 <span class="opt">(필수)</span><input id="studentNameInput" required placeholder="예: 김민준" autocomplete="off"></label>
+        <div class="form-actions">
+          <button type="submit" id="studentSubmitBtn">학생 추가</button>
+          <button type="button" class="secondary" id="studentCancelBtn" hidden>수정 취소</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- 과목 점수 입력/수정 -->
+    <section class="card">
+      <h2 id="scoreFormTitle">과목 점수 입력</h2>
+      <p class="hint">과목마다 중간고사·기말고사·과제 점수(0~100)를 입력합니다. 같은 학생·과목을 다시 입력하면 수정됩니다.</p>
+      <form id="scoreForm" class="full-scores">
+        <label>학생
+          <select id="scoreStudentSelect" required></select>
+        </label>
+        <label>과목명
+          <input id="scoreSubjectInput" required list="subjectList" placeholder="예: 수학">
+          <datalist id="subjectList">
+            <option value="국어"></option><option value="영어"></option><option value="수학"></option>
+            <option value="과학"></option><option value="사회"></option>
+          </datalist>
+        </label>
+        <label>중간<input id="scoreMidtermInput" type="number" min="0" max="100" step="any" required placeholder="0~100"></label>
+        <label>기말<input id="scoreFinalInput" type="number" min="0" max="100" step="any" required placeholder="0~100"></label>
+        <label>과제<input id="scoreAssignmentInput" type="number" min="0" max="100" step="any" required placeholder="0~100"></label>
+        <div class="form-actions">
+          <button type="submit" id="scoreSubmitBtn">점수 저장</button>
+          <button type="button" class="secondary" id="scoreCancelBtn" hidden>수정 취소</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- 학생별 성적표 -->
+  <section class="card">
+    <h2>학생별 성적표</h2>
+    <p class="hint">석차는 전체 평균 기준입니다. 동점인 학생은 같은 석차를 받고, 다음 학생의 석차는 건너뜁니다.</p>
+    <div class="search-row">
+      <input id="searchInput" type="search" placeholder="이름·학번·과목으로 검색">
+      <span class="hint" style="margin:0" id="searchResultText"></span>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th>석차</th><th>학번</th><th>이름</th><th class="num">과목수</th><th class="num">총점</th><th class="num">평균</th><th>학점</th><th>과목별 평균</th><th>관리</th>
+        </tr></thead>
+        <tbody id="studentTableBody"></tbody>
+      </table>
+      <div class="empty" id="studentEmpty" hidden>등록된 학생이 없습니다. 위에서 학생을 추가하거나 샘플 데이터를 복원하세요.</div>
+    </div>
+  </section>
+
+  <!-- 과목 점수 상세 -->
+  <section class="card">
+    <h2>과목 점수 상세</h2>
+    <p class="hint">학생마다 과목별 중간·기말·과제 점수와 합계를 확인할 수 있습니다.</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr>
+          <th>학생</th><th>과목</th><th class="num">중간</th><th class="num">기말</th><th class="num">과제</th><th class="num">총점</th><th class="num">평균</th><th>학점</th><th>관리</th>
+        </tr></thead>
+        <tbody id="subjectTableBody"></tbody>
+      </table>
+      <div class="empty" id="subjectEmpty" hidden>입력된 과목 점수가 없습니다. 학생을 선택해 점수를 입력하세요.</div>
+    </div>
+  </section>
+
+  <!-- 통계 요약 -->
+  <section class="card">
+    <h2>전체 통계 요약</h2>
+    <p class="hint">학생이 추가·수정·삭제될 때마다 자동으로 다시 계산됩니다.</p>
+    <div class="summary-grid" id="statsSummary"></div>
+    <h3 style="font-size:15px;margin:20px 0 10px">학점 분포</h3>
+    <div class="dist" id="gradeDistribution"></div>
+    <h3 style="font-size:15px;margin:14px 0 10px">과목별 평균</h3>
+    <div id="subjectAverages"></div>
+  </section>
+
+  <footer>
+    학점 기준: A+ 95↑ · A0 90↑ · A- 85↑ · B+ 80↑ · B0 75↑ · B- 70↑ · C+ 65↑ · C0 60↑ · C- 55↑ · D+ 50↑ · D0 45↑ · D- 40↑ · F 40↓<br>
+    입력 데이터는 이 브라우저(localStorage)에 자동으로 저장됩니다. 다른 기기/브라우저와는 공유되지 않습니다.
+  </footer>
+</div>
+
+<script>
+"use strict";
+const STORAGE_KEY = "gradeTrackingSystem.v1";
+const GRADE_ORDER = ["A+","A0","A-","B+","B0","B-","C+","C0","C-","D+","D0","D-","F"];
+const GRADE_THRESHOLDS = [[95,"A+"],[90,"A0"],[85,"A-"],[80,"B+"],[75,"B0"],[70,"B-"],[65,"C+"],[60,"C0"],[55,"C-"],[50,"D+"],[45,"D0"],[40,"D-"]];
+
+const SAMPLE_STUDENTS = [
+  { studentId:"2026001", name:"김민준", scores:{
+      "국어":{midterm:92,final:95,assignment:90}, "영어":{midterm:88,final:90,assignment:95},
+      "수학":{midterm:95,final:98,assignment:92}, "과학":{midterm:90,final:92,assignment:88},
+      "사회":{midterm:85,final:88,assignment:90} } },
+  { studentId:"2026002", name:"이서연", scores:{
+      "국어":{midterm:98,final:96,assignment:100}, "영어":{midterm:95,final:97,assignment:98},
+      "수학":{midterm:92,final:94,assignment:96}, "과학":{midterm:97,final:99,assignment:95},
+      "사회":{midterm:94,final:93,assignment:97} } },
+  { studentId:"2026003", name:"박지훈", scores:{
+      "국어":{midterm:75,final:80,assignment:78}, "영어":{midterm:70,final:72,assignment:75},
+      "수학":{midterm:60,final:65,assignment:62}, "과학":{midterm:68,final:70,assignment:72},
+      "사회":{midterm:74,final:76,assignment:73} } },
+  { studentId:"2026004", name:"최하늘", scores:{
+      "국어":{midterm:85,final:88,assignment:90}, "영어":{midterm:92,final:94,assignment:96},
+      "수학":{midterm:88,final:85,assignment:90}, "과학":{midterm:84,final:86,assignment:88},
+      "사회":{midterm:90,final:92,assignment:94} } },
+  { studentId:"2026005", name:"정우진", scores:{
+      "국어":{midterm:55,final:58,assignment:60}, "영어":{midterm:62,final:60,assignment:65},
+      "수학":{midterm:48,final:52,assignment:50}, "과학":{midterm:58,final:55,assignment:60},
+      "사회":{midterm:65,final:63,assignment:68} } },
+];
+
+let students = loadStudents();
+let editingStudentId = null;               // 수정 중인 학생의 원래 학번
+let editingScore = null;                    // {studentId, subject}
+let searchKeyword = "";
+
+const $ = (id) => document.getElementById(id);
+const els = {
+  error: $("formError"), studentForm: $("studentForm"), scoreForm: $("scoreForm"),
+  studentId: $("studentIdInput"), studentName: $("studentNameInput"),
+  scoreStudent: $("scoreStudentSelect"), scoreSubject: $("scoreSubjectInput"),
+  scoreMidterm: $("scoreMidtermInput"), scoreFinal: $("scoreFinalInput"), scoreAssignment: $("scoreAssignmentInput"),
+  studentBody: $("studentTableBody"), subjectBody: $("subjectTableBody"),
+  studentEmpty: $("studentEmpty"), subjectEmpty: $("subjectEmpty"), search: $("searchInput"),
+};
+
+function loadStudents() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) return parsed;
+    }
+  } catch (e) { /* 저장 데이터가 깨졌으면 샘플로 시작 */ }
+  return JSON.parse(JSON.stringify(SAMPLE_STUDENTS));
+}
+function saveStudents() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(students)); } catch (e) { /* 무시 */ }
+}
+function showError(message) {
+  els.error.textContent = message;
+  els.error.classList.add("show");
+}
+function clearError() {
+  els.error.textContent = "";
+  els.error.classList.remove("show");
+}
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function fmtNum(value) {
+  return Number.isInteger(value) ? String(value) : String(Math.round(value * 100) / 100);
+}
+function fmtAvg(value) { return value == null ? "-" : value.toFixed(2); }
+function gradeForAverage(average) {
+  if (average == null) return null;
+  for (const [threshold, grade] of GRADE_THRESHOLDS) if (average >= threshold) return grade;
+  return "F";
+}
+function gradeClass(grade) { return grade ? "grade g-" + grade.charAt(0) : "grade"; }
+function subjectSummary(scores) {
+  const total = scores.midterm + scores.final + scores.assignment;
+  const average = total / 3;
+  return { ...scores, total, average, grade: gradeForAverage(average) };
+}
+function studentSummary(student) {
+  const subjects = {};
+  for (const [subject, scores] of Object.entries(student.scores || {})) subjects[subject] = subjectSummary(scores);
+  const entries = Object.values(subjects);
+  const total = entries.reduce((sum, s) => sum + s.total, 0);
+  const average = entries.length ? total / (entries.length * 3) : null;
+  return {
+    studentId: student.studentId, name: student.name, subjects,
+    subjectCount: entries.length, total, average, grade: gradeForAverage(average),
+  };
+}
+function rankedStudents() {
+  const summaries = students.map(studentSummary);
+  const scored = summaries.filter(s => s.average != null)
+    .sort((a, b) => b.average - a.average || a.name.localeCompare(b.name, "ko") || a.studentId.localeCompare(b.studentId));
+  const unscored = summaries.filter(s => s.average == null)
+    .sort((a, b) => a.name.localeCompare(b.name, "ko"));
+  let prevAverage = null, prevRank = 0;
+  const ranked = scored.map((s, i) => {
+    if (prevAverage == null || s.average !== prevAverage) { prevRank = i + 1; prevAverage = s.average; }
+    return { ...s, rank: prevRank };
+  });
+  return ranked.concat(unscored.map(s => ({ ...s, rank: null })));
+}
+function computeStatistics(ranked) {
+  const scored = ranked.filter(s => s.average != null);
+  const averages = scored.map(s => s.average);
+  const gradeDistribution = {};
+  scored.forEach(s => { gradeDistribution[s.grade] = (gradeDistribution[s.grade] || 0) + 1; });
+  const subjectValues = {};
+  scored.forEach(s => Object.entries(s.subjects).forEach(([subject, detail]) => {
+    (subjectValues[subject] = subjectValues[subject] || []).push(detail.average);
+  }));
+  const subjectAverages = Object.entries(subjectValues)
+    .map(([subject, values]) => ({ subject, average: values.reduce((a, b) => a + b, 0) / values.length }))
+    .sort((a, b) => a.subject.localeCompare(b.subject, "ko"));
+  const sortedAverages = [...averages].sort((a, b) => a - b);
+  const median = averages.length
+    ? (sortedAverages.length % 2 ? sortedAverages[(sortedAverages.length - 1) / 2]
+      : (sortedAverages[sortedAverages.length / 2 - 1] + sortedAverages[sortedAverages.length / 2]) / 2)
+    : null;
+  const passCount = averages.filter(a => a >= 60).length;
+  return {
+    studentCount: ranked.length, scoredCount: scored.length,
+    subjectTotalCount: ranked.reduce((sum, s) => sum + s.subjectCount, 0),
+    classAverage: averages.length ? averages.reduce((a, b) => a + b, 0) / averages.length : null,
+    medianAverage: median,
+    highest: scored.length ? scored[0] : null,
+    lowest: scored.length ? scored[scored.length - 1] : null,
+    gradeDistribution, subjectAverages, passCount,
+    passRate: averages.length ? passCount / averages.length * 100 : null,
+  };
+}
+function findStudent(studentId) { return students.find(s => s.studentId === studentId) || null; }
+function matchesSearch(summary) {
+  if (!searchKeyword) return true;
+  const haystack = [summary.studentId, summary.name, ...Object.keys(summary.subjects)].join(" ").toLowerCase();
+  return haystack.includes(searchKeyword.toLowerCase());
+}
+
+/* ---------- 렌더링 ---------- */
+function render() {
+  const ranked = rankedStudents();
+  renderStats(ranked);
+  renderStudentSelect(ranked);
+  renderTables(ranked);
+}
+function renderStats(ranked) {
+  const stats = computeStatistics(ranked);
+  $("statStudentCount").textContent = stats.studentCount + "명";
+  $("statSubjectCount").textContent = "과목 점수 " + stats.subjectTotalCount + "건";
+  $("statClassAverage").textContent = stats.classAverage == null ? "-" : fmtAvg(stats.classAverage) + "점";
+  $("statMedian").textContent = stats.medianAverage == null ? "아직 점수 없음" : "중앙값 " + fmtAvg(stats.medianAverage) + "점";
+  $("statHighest").textContent = stats.highest ? stats.highest.name : "-";
+  $("statHighestSub").textContent = stats.highest
+    ? (stats.highest.rank + "위 · 평균 " + fmtAvg(stats.highest.average) + "점 · " + stats.highest.grade) : "-";
+  $("statPassRate").textContent = stats.passRate == null ? "-" : stats.passRate.toFixed(1) + "%";
+  $("statPassCount").textContent = stats.scoredCount ? stats.passCount + " / " + stats.scoredCount + "명" : "-";
+
+  const boxes = stats.scoredCount ? [
+    ["전체 평균", fmtAvg(stats.classAverage) + "점"],
+    ["평균의 중앙값", fmtAvg(stats.medianAverage) + "점"],
+    ["최고 평균", stats.highest.name + " · " + fmtAvg(stats.highest.average) + "점 (" + stats.highest.grade + ")"],
+    ["최저 평균", stats.lowest.name + " · " + fmtAvg(stats.lowest.average) + "점 (" + stats.lowest.grade + ")"],
+    ["합격 (평균 60 이상)", stats.passCount + "명 (" + stats.passRate.toFixed(1) + "%)"],
+    ["등록 과목 점수", stats.subjectTotalCount + "건"],
+  ] : [["전체 평균", "-"], ["평균의 중앙값", "-"], ["최고 평균", "-"], ["최저 평균", "-"], ["합격 (평균 60 이상)", "-"], ["등록 과목 점수", "0건"]];
+  $("statsSummary").innerHTML = boxes.map(([label, value]) =>
+    '<div class="box"><b>' + escapeHtml(label) + '</b>' + escapeHtml(value) + '</div>').join("");
+
+  const dist = GRADE_ORDER.filter(g => stats.gradeDistribution[g])
+    .map(g => '<span class="chip"><span class="' + gradeClass(g) + '">' + g + '</span> ' + stats.gradeDistribution[g] + '명</span>').join("");
+  $("gradeDistribution").innerHTML = dist || '<span class="hint">아직 점수가 입력된 학생이 없습니다.</span>';
+
+  $("subjectAverages").innerHTML = stats.subjectAverages.length
+    ? stats.subjectAverages.map(({subject, average}) =>
+        '<div class="bar-row"><span>' + escapeHtml(subject) + '</span>' +
+        '<span class="bar-track"><span class="bar-fill" style="display:block;width:' + average.toFixed(1) + '%"></span></span>' +
+        '<span>' + fmtAvg(average) + '점 (' + gradeForAverage(average) + ')</span></div>').join("")
+    : '<p class="hint">아직 입력된 과목 점수가 없습니다.</p>';
+}
+function renderStudentSelect() {
+  const current = els.scoreStudent.value;
+  const sorted = [...students].sort((a, b) => a.studentId.localeCompare(b.studentId));
+  els.scoreStudent.innerHTML = sorted.length
+    ? sorted.map(s => '<option value="' + escapeHtml(s.studentId) + '">' +
+        escapeHtml(s.name) + ' (' + escapeHtml(s.studentId) + ')</option>').join("")
+    : '<option value="">학생을 먼저 추가하세요</option>';
+  if (sorted.some(s => s.studentId === current)) els.scoreStudent.value = current;
+}
+function renderTables(ranked) {
+  const filtered = ranked.filter(matchesSearch);
+  $("searchResultText").textContent = searchKeyword
+    ? filtered.length + "명의 학생이 검색되었습니다." : "";
+
+  els.studentBody.innerHTML = filtered.map(s => {
+    const chips = Object.entries(s.subjects).sort(([a], [b]) => a.localeCompare(b, "ko"))
+      .map(([subject, d]) => '<span class="chip">' + escapeHtml(subject) + ' ' + fmtAvg(d.average) + ' (' + d.grade + ')</span>').join("");
+    return '<tr>' +
+      '<td>' + (s.rank == null ? "-" : '<span class="rank">' + s.rank + '</span>') + '</td>' +
+      '<td>' + escapeHtml(s.studentId) + '</td><td><strong>' + escapeHtml(s.name) + '</strong></td>' +
+      '<td class="num">' + s.subjectCount + '</td><td class="num">' + fmtNum(s.total) + '</td>' +
+      '<td class="num">' + fmtAvg(s.average) + '</td>' +
+      '<td>' + (s.grade ? '<span class="' + gradeClass(s.grade) + '">' + s.grade + '</span>' : "-") + '</td>' +
+      '<td><div class="chips">' + (chips || '<span class="chip">점수 없음</span>') + '</div></td>' +
+      '<td><div class="actions">' +
+        '<button type="button" class="small secondary" data-action="add-score" data-student-id="' + escapeHtml(s.studentId) + '">점수 입력</button>' +
+        '<button type="button" class="small secondary" data-action="edit-student" data-student-id="' + escapeHtml(s.studentId) + '">수정</button>' +
+        '<button type="button" class="small danger" data-action="delete-student" data-student-id="' + escapeHtml(s.studentId) + '">삭제</button>' +
+      '</div></td></tr>';
+  }).join("");
+  els.studentEmpty.hidden = filtered.length !== 0;
+  if (students.length === 0) els.studentEmpty.textContent = "등록된 학생이 없습니다. 위에서 학생을 추가하거나 샘플 데이터를 복원하세요.";
+  else if (filtered.length === 0) els.studentEmpty.textContent = "검색 결과가 없습니다.";
+  else els.studentEmpty.textContent = "등록된 학생이 없습니다. 위에서 학생을 추가하거나 샘플 데이터를 복원하세요.";
+
+  let detailRows = "";
+  for (const s of filtered) {
+    for (const subject of Object.keys(s.subjects).sort((a, b) => a.localeCompare(b, "ko"))) {
+      const d = s.subjects[subject];
+      detailRows += '<tr><td><strong>' + escapeHtml(s.name) + '</strong> <span style="color:var(--muted)">(' + escapeHtml(s.studentId) + ')</span></td>' +
+        '<td>' + escapeHtml(subject) + '</td>' +
+        '<td class="num">' + fmtNum(d.midterm) + '</td><td class="num">' + fmtNum(d.final) + '</td><td class="num">' + fmtNum(d.assignment) + '</td>' +
+        '<td class="num">' + fmtNum(d.total) + '</td><td class="num">' + fmtAvg(d.average) + '</td>' +
+        '<td><span class="' + gradeClass(d.grade) + '">' + d.grade + '</span></td>' +
+        '<td><div class="actions">' +
+          '<button type="button" class="small secondary" data-action="edit-score" data-student-id="' + escapeHtml(s.studentId) + '" data-subject="' + escapeHtml(encodeURIComponent(subject)) + '">수정</button>' +
+          '<button type="button" class="small danger" data-action="delete-score" data-student-id="' + escapeHtml(s.studentId) + '" data-subject="' + escapeHtml(encodeURIComponent(subject)) + '">삭제</button>' +
+        '</div></td></tr>';
+    }
+  }
+  els.subjectBody.innerHTML = detailRows;
+  els.subjectEmpty.hidden = detailRows.length !== 0;
+}
+
+/* ---------- 폼/수정 상태 ---------- */
+function resetStudentForm() {
+  editingStudentId = null;
+  els.studentForm.reset();
+  $("studentFormTitle").textContent = "학생 추가";
+  $("studentSubmitBtn").textContent = "학생 추가";
+  $("studentCancelBtn").hidden = true;
+}
+function resetScoreForm() {
+  editingScore = null;
+  els.scoreForm.reset();
+  $("scoreFormTitle").textContent = "과목 점수 입력";
+  $("scoreSubmitBtn").textContent = "점수 저장";
+  $("scoreCancelBtn").hidden = true;
+}
+function parseScore(input, label) {
+  const value = parseFloat(input.value);
+  if (input.value.trim() === "" || Number.isNaN(value) || value < 0 || value > 100) {
+    throw new Error(label + " 점수는 0~100 사이의 숫자여야 합니다.");
+  }
+  return Number.isInteger(value) ? value : value;
+}
+function commit() { saveStudents(); render(); }
+
+els.studentForm.addEventListener("submit", (event) => {
+  event.preventDefault(); clearError();
+  const studentId = els.studentId.value.trim();
+  const name = els.studentName.value.trim();
+  if (!studentId || !name) { showError("학번과 이름을 모두 입력하세요."); return; }
+  if (editingStudentId) {
+    const student = findStudent(editingStudentId);
+    if (!student) { showError("수정하던 학생을 찾을 수 없습니다."); return; }
+    if (studentId !== editingStudentId && findStudent(studentId)) {
+      showError("이미 존재하는 학번입니다: " + studentId); return;
+    }
+    if (editingScore && editingScore.studentId === editingStudentId) editingScore.studentId = studentId;
+    student.studentId = studentId; student.name = name;
+    resetStudentForm(); commit();
+  } else {
+    if (findStudent(studentId)) { showError("이미 존재하는 학번입니다: " + studentId); return; }
+    students.push({ studentId, name, scores: {} });
+    resetStudentForm(); commit();
+  }
+  els.scoreStudent.value = studentId;
+});
+$("studentCancelBtn").addEventListener("click", resetStudentForm);
+
+els.scoreForm.addEventListener("submit", (event) => {
+  event.preventDefault(); clearError();
+  const student = findStudent(els.scoreStudent.value);
+  const subject = els.scoreSubject.value.trim();
+  if (!student) { showError("학생을 먼저 추가하세요."); return; }
+  if (!subject) { showError("과목명을 입력하세요."); return; }
+  let midterm, final, assignment;
+  try {
+    midterm = parseScore(els.scoreMidterm, "중간");
+    final = parseScore(els.scoreFinal, "기말");
+    assignment = parseScore(els.scoreAssignment, "과제");
+  } catch (e) { showError(e.message); return; }
+
+  if (editingScore) {
+    const oldStudent = findStudent(editingScore.studentId);
+    if (oldStudent && !(oldStudent === student && editingScore.subject === subject)) {
+      delete oldStudent.scores[editingScore.subject];
+    }
+  }
+  student.scores[subject] = { midterm, final, assignment };
+  resetScoreForm(); commit();
+  els.scoreStudent.value = student.studentId;
+});
+$("scoreCancelBtn").addEventListener("click", resetScoreForm);
+
+document.addEventListener("click", (event) => {
+  const button = event.target.closest("[data-action]");
+  if (!button) return;
+  clearError();
+  const action = button.dataset.action;
+  const studentId = button.dataset.studentId;
+  const student = findStudent(studentId);
+  if (!student && action !== "delete-student") return;
+
+  if (action === "add-score") {
+    resetScoreForm();
+    els.scoreStudent.value = studentId;
+    els.scoreSubject.focus();
+    els.scoreSubject.scrollIntoView({ behavior: "smooth", block: "center" });
+  } else if (action === "edit-student") {
+    editingStudentId = studentId;
+    els.studentId.value = student.studentId;
+    els.studentName.value = student.name;
+    $("studentFormTitle").textContent = "학생 정보 수정";
+    $("studentSubmitBtn").textContent = "수정 완료";
+    $("studentCancelBtn").hidden = false;
+    els.studentName.focus();
+    els.studentName.scrollIntoView({ behavior: "smooth", block: "center" });
+  } else if (action === "delete-student") {
+    const target = findStudent(studentId);
+    if (!target) return;
+    if (!confirm(target.name + " (" + target.studentId + ") 학생을 삭제할까요? 과목 점수도 함께 삭제됩니다.")) return;
+    students = students.filter(s => s.studentId !== studentId);
+    if (editingStudentId === studentId) resetStudentForm();
+    if (editingScore && editingScore.studentId === studentId) resetScoreForm();
+    commit();
+  } else if (action === "edit-score") {
+    const subject = decodeURIComponent(button.dataset.subject);
+    const scores = student.scores[subject];
+    if (!scores) return;
+    editingScore = { studentId, subject };
+    els.scoreStudent.value = studentId;
+    els.scoreSubject.value = subject;
+    els.scoreMidterm.value = scores.midterm;
+    els.scoreFinal.value = scores.final;
+    els.scoreAssignment.value = scores.assignment;
+    $("scoreFormTitle").textContent = "과목 점수 수정";
+    $("scoreSubmitBtn").textContent = "수정 완료";
+    $("scoreCancelBtn").hidden = false;
+    els.scoreSubject.focus();
+    els.scoreSubject.scrollIntoView({ behavior: "smooth", block: "center" });
+  } else if (action === "delete-score") {
+    const subject = decodeURIComponent(button.dataset.subject);
+    if (!confirm(student.name + " 학생의 " + subject + " 점수를 삭제할까요?")) return;
+    delete student.scores[subject];
+    if (editingScore && editingScore.studentId === studentId && editingScore.subject === subject) resetScoreForm();
+    commit();
+  }
+});
+
+els.search.addEventListener("input", () => {
+  searchKeyword = els.search.value.trim();
+  renderTables(rankedStudents());
+});
+$("resetSamplesBtn").addEventListener("click", () => {
+  if (!confirm("샘플 데이터 5명으로 초기화할까요? 현재 입력한 데이터는 덮어씁니다.")) return;
+  students = JSON.parse(JSON.stringify(SAMPLE_STUDENTS));
+  resetStudentForm(); resetScoreForm(); clearError();
+  commit();
+});
+
+/* 테스트/자동화에서 상태를 확인할 수 있게 노출 */
+window.GradeTracker = { gradeForAverage, studentSummary, rankedStudents, computeStatistics,
+  getStudents: () => JSON.parse(JSON.stringify(students)) };
+
+render();
+</script>
+</body>
+</html>

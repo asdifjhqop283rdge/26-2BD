@@ -1,0 +1,159 @@
+{
+  "students": [
+    {
+      "student_id": "2026001",
+      "name": "김민준",
+      "scores": {
+        "국어": {
+          "midterm": 92,
+          "final": 95,
+          "assignment": 90
+        },
+        "영어": {
+          "midterm": 88,
+          "final": 90,
+          "assignment": 95
+        },
+        "수학": {
+          "midterm": 95,
+          "final": 98,
+          "assignment": 92
+        },
+        "과학": {
+          "midterm": 90,
+          "final": 92,
+          "assignment": 88
+        },
+        "사회": {
+          "midterm": 85,
+          "final": 88,
+          "assignment": 90
+        }
+      }
+    },
+    {
+      "student_id": "2026002",
+      "name": "이서연",
+      "scores": {
+        "국어": {
+          "midterm": 98,
+          "final": 96,
+          "assignment": 100
+        },
+        "영어": {
+          "midterm": 95,
+          "final": 97,
+          "assignment": 98
+        },
+        "수학": {
+          "midterm": 92,
+          "final": 94,
+          "assignment": 96
+        },
+        "과학": {
+          "midterm": 97,
+          "final": 99,
+          "assignment": 95
+        },
+        "사회": {
+          "midterm": 94,
+          "final": 93,
+          "assignment": 97
+        }
+      }
+    },
+    {
+      "student_id": "2026003",
+      "name": "박지훈",
+      "scores": {
+        "국어": {
+          "midterm": 75,
+          "final": 80,
+          "assignment": 78
+        },
+        "영어": {
+          "midterm": 70,
+          "final": 72,
+          "assignment": 75
+        },
+        "수학": {
+          "midterm": 60,
+          "final": 65,
+          "assignment": 62
+        },
+        "과학": {
+          "midterm": 68,
+          "final": 70,
+          "assignment": 72
+        },
+        "사회": {
+          "midterm": 74,
+          "final": 76,
+          "assignment": 73
+        }
+      }
+    },
+    {
+      "student_id": "2026004",
+      "name": "최하늘",
+      "scores": {
+        "국어": {
+          "midterm": 85,
+          "final": 88,
+          "assignment": 90
+        },
+        "영어": {
+          "midterm": 92,
+          "final": 94,
+          "assignment": 96
+        },
+        "수학": {
+          "midterm": 88,
+          "final": 85,
+          "assignment": 90
+        },
+        "과학": {
+          "midterm": 84,
+          "final": 86,
+          "assignment": 88
+        },
+        "사회": {
+          "midterm": 90,
+          "final": 92,
+          "assignment": 94
+        }
+      }
+    },
+    {
+      "student_id": "2026005",
+      "name": "정우진",
+      "scores": {
+        "국어": {
+          "midterm": 55,
+          "final": 58,
+          "assignment": 60
+        },
+        "영어": {
+          "midterm": 62,
+          "final": 60,
+          "assignment": 65
+        },
+        "수학": {
+          "midterm": 48,
+          "final": 52,
+          "assignment": 50
+        },
+        "과학": {
+          "midterm": 58,
+          "final": 55,
+          "assignment": 60
+        },
+        "사회": {
+          "midterm": 65,
+          "final": 63,
+          "assignment": 68
+        }
+      }
+    }
+  ]
+}
