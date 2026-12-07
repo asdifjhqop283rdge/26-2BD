@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="외계인 연구소(Extraterrestrial Research Lab) — 외계 연구원의 프로필, 실험 아카이브, 교신 채널">
+  <title>외계인 연구소 | Extraterrestrial Research Lab</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    /* 깜빡임 방지: 렌더링 전에 저장된 테마 적용 */
+    (function () {
+      try {
+        var t = localStorage.getItem('et-lab-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#about">본문으로 바로가기</a>
+
+  <!-- ===== 헤더 ===== -->
+  <header class="site-header">
+    <a class="logo" href="#top" aria-label="외계인 연구소 홈">
+      <span class="logo-mark" aria-hidden="true">◉</span>
+      <span class="logo-text">
+        <strong>외계인 연구소</strong>
+        <small>EXTRATERRESTRIAL RESEARCH LAB</small>
+      </span>
+    </a>
+
+    <nav class="main-nav" aria-label="주요 메뉴">
+      <a href="#about">About · 소개</a>
+      <a href="#projects">Projects · 실험 아카이브</a>
+      <a href="#contact">Contact · 교신 채널</a>
+    </nav>
+
+    <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false">
+      <span class="theme-icon" aria-hidden="true">☀</span>
+      <span class="theme-label">라이트 모드</span>
+    </button>
+  </header>
+
+  <main id="top">
+    <!-- ===== 히어로 / 연구원 프로필 ===== -->
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="signal-badge"><span class="signal-dot" aria-hidden="true"></span> SIGNAL OPEN · 관측 신호 수신 중</p>
+        <h1>외계인 <span class="neon-mint">연구소</span></h1>
+        <p class="hero-en">EXTRATERRESTRIAL RESEARCH LAB</p>
+        <p class="hero-desc">
+          지구 궤도 관측실에서 미지의 신호와 표본을 기록하는 개인 연구 기록소입니다.
+          실험 과제부터 관측 일지까지, 연구원의 로그를 아카이브합니다.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#projects">실험 아카이브 보기 ↓</a>
+          <a class="btn btn-ghost" href="#contact">교신 보내기</a>
+        </div>
+        <p class="hero-meta">
+          관측 시간 <time id="obs-clock">--:--:--</time> KST ·
+          신호 강도 <span id="signal-strength">--%</span>
+        </p>
+      </div>
+
+      <aside class="profile-card" aria-label="연구원 프로필">
+        <div class="profile-head">
+          <div class="avatar" aria-hidden="true">
+            <span class="avatar-eyes"><i></i><i></i></span>
+            <span class="avatar-mouth"></span>
+          </div>
+          <div>
+            <p class="profile-eyebrow">RESEARCHER PROFILE · 연구원 신분증</p>
+            <h2>XENO-09</h2>
+            <p class="profile-en">EXTRATERRESTRIAL RESEARCHER</p>
+          </div>
+          <span class="clearance">CLEARANCE<br>LV.09</span>
+        </div>
+
+        <dl class="profile-list">
+          <div>
+            <dt>코드네임</dt>
+            <dd>XENO-09</dd>
+          </div>
+          <div>
+            <dt>직급</dt>
+            <dd>선임 외계생물 관측연구원<br><small>Senior Xenobiology Observer</small></dd>
+          </div>
+          <div>
+            <dt>관측 구역</dt>
+            <dd>Sector 7G · 지구 관측실<br><small>ORBITAL OBSERVATORY — ZONE 7G</small></dd>
+          </div>
+          <div>
+            <dt>연구 분야</dt>
+            <dd>신호 분석 · 외계 표본 관찰 · 웹 실험 과제</dd>
+          </div>
+          <div>
+            <dt>상태</dt>
+            <dd><span class="status-on"></span> 관측 임무 수행 중</dd>
+          </div>
+        </dl>
+
+        <div class="profile-barcode" aria-hidden="true"></div>
+        <p class="profile-id">ID: ET-RES-009 · LAB 26-2BD</p>
+      </aside>
+    </section>
+
+    <!-- ===== About ===== -->
+    <section id="about" class="section">
+      <p class="section-eyebrow">01 · ABOUT</p>
+      <h2 class="section-title">소개 <span class="title-en">/ RESEARCHER LOG</span></h2>
+
+      <div class="about-grid">
+        <div class="panel about-text">
+          <h3>미지의 세계를 기록하는 관측자</h3>
+          <p>
+            안녕하세요. 저는 외계인 연구소의 관측연구원 <strong>XENO-09</strong>입니다.
+            Sector 7G 지구 관측실에서 날마다 수신되는 신호를 분석하고, 수집한 표본과 실험 결과를 로그로 남깁니다.
+          </p>
+          <p>
+            이 공간은 단순한 포트폴리오가 아니라 하나의 <strong>관측일지</strong>입니다.
+            웹 개발 과제부터 가상 실험까지, 모든 프로젝트는 “실험 번호”와 함께 아카이브에 보관됩니다.
+          </p>
+          <ul class="check-list">
+            <li>수신 신호 분석 및 패턴 분류</li>
+            <li>외계 표본 채집 · 관찰 일지 작성</li>
+          </ul>
+        </div>
+
+        <div class="stats-grid" aria-label="연구 통계">
+          <div class="panel stat-card">
+            <p class="stat-num"><span data-count="128">0</span><small>일</small></p>
+            <p class="stat-label">누적 관측 일수<br>OBSERVATION DAYS</p>
+          </div>
+          <div class="panel stat-card accent-yellow">
+            <p class="stat-num"><span data-count="342">0</span><small>건</small></p>
+            <p class="stat-label">수신 · 분류한 신호<br>SIGNALS LOGGED</p>
+          </div>
+          <div class="panel stat-card">
+            <p class="stat-num"><span data-count="17">0</span><small>건</small></p>
+            <p class="stat-label">완료한 실험 · 과제<br>EXPERIMENTS DONE</p>
+          </div>
+          <div class="panel stat-card accent-yellow">
+            <p class="stat-num"><span data-count="7">0</span><small>구역</small></p>
+            <p class="stat-label">담당 관측 구역<br>SECTORS COVERED</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Projects ===== -->
+    <section id="projects" class="section">
+      <p class="section-eyebrow">02 · PROJECTS</p>
+      <h2 class="section-title">실험·과제 아카이브 <span class="title-en">/ EXPERIMENT ARCHIVE</span></h2>
+      <p class="section-desc">카테고리로 필터링하거나, 카드를 눌러 상세 실험 로그를 확인하세요.</p>
+
+      <div class="filter-bar" role="group" aria-label="프로젝트 필터">
+        <button class="filter-btn is-active" type="button" data-filter="all">전체 ALL</button>
+        <button class="filter-btn" type="button" data-filter="assignment">과제 ASSIGNMENT</button>
+        <button class="filter-btn" type="button" data-filter="experiment">실험 EXPERIMENT</button>
+        <button class="filter-btn" type="button" data-filter="observation">관측 OBSERVATION</button>
+      </div>
+
+      <p id="filter-status" class="filter-status" role="status">전체 5건 표시 중</p>
+
+      <div class="project-grid" id="project-grid">
+        <article class="project-card" data-category="experiment" tabindex="0"
+                 data-title="신호 수신 분석 — SIGNAL DECODER"
+                 data-meta="SECTOR 7G · EXPERIMENT 02 · 상태: 진행 중"
+                 data-detail="매일 수신되는 노이즈 신호에서 규칙적인 패턴을 분리하는 실험입니다. 주파수 대역을 나눠 강도를 측정하고, 반복 패턴이 발견되면 관측 구역 로그에 타임스탬프와 함께 기록합니다. 현재까지 342건의 신호를 분류했습니다.">
+          <div class="card-top">
+            <span class="card-code">EXP-002</span>
+            <span class="badge badge-experiment">실험</span>
+          </div>
+          <div class="card-visual wave-visual" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <h3>신호 수신 분석</h3>
+          <p class="card-en">SIGNAL DECODER</p>
+          <p class="card-desc">노이즈 속 반복 패턴을 탐지·분류하는 신호 분석 실험.</p>
+          <p class="card-tags">#signal #analysis #pattern</p>
+          <button class="card-btn" type="button">상세 로그 보기 →</button>
+        </article>
+
+        <article class="project-card" data-category="experiment" tabindex="0"
+                 data-title="운석 궤도 시뮬레이션 — ORBIT SIM"
+                 data-meta="ORBITAL LAB · EXPERIMENT 03 · 상태: 진행 중"
+                 data-detail="관측실 상공을 지나는 천체의 궤도를 시뮬레이션하는 실험입니다. 초기 속도와 각도를 조정해 궤적 변화를 기록하고, 실제 관측 데이터와 비교해 오차를 줄이고 있습니다.">
+          <div class="card-top">
+            <span class="card-code">EXP-003</span>
+            <span class="badge badge-experiment">실험</span>
+          </div>
+          <div class="card-visual orbit-visual" aria-hidden="true"><i class="orbit-ring"></i><i class="orbit-planet"></i><i class="orbit-core"></i></div>
+          <h3>운석 궤도 시뮬레이션</h3>
+          <p class="card-en">ORBIT SIMULATOR</p>
+          <p class="card-desc">궤적 궤도를 계산·시각화하는 천체 시뮬레이션 실험.</p>
+          <p class="card-tags">#orbit #simulation #physics</p>
+          <button class="card-btn" type="button">상세 로그 보기 →</button>
+        </article>
+
+        <article class="project-card" data-category="observation" tabindex="0"
+                 data-title="외계 식물 표본 일지 — SPECIMEN LOG"
+                 data-meta="ZONE 7G GREENHOUSE · OBSERVATION 04 · 상태: 기록 중"
+                 data-detail="관측실 온실에서 키우는 외계 식물 표본의 성장 기록입니다. 빛의 파장(#00f5d4 민트광, #faff00 옐로광)에 따른 잎의 색 변화와 성장 속도를 매일 측정해 일지로 남기고 있습니다.">
+          <div class="card-top">
+            <span class="card-code">OBS-004</span>
+            <span class="badge badge-observation">관측</span>
+          </div>
+          <div class="card-visual plant-visual" aria-hidden="true"><i></i><i></i><i></i></div>
+          <h3>외계 식물 표본 일지</h3>
+          <p class="card-en">SPECIMEN LOG</p>
+          <p class="card-desc">네온광 아래 자라는 표본 식물의 성장 관찰 기록.</p>
+          <p class="card-tags">#specimen #greenhouse #log</p>
+          <button class="card-btn" type="button">상세 로그 보기 →</button>
+        </article>
+
+        <article class="project-card" data-category="assignment" tabindex="0"
+                 data-title="관측실 웹사이트 — ESTABLISHMENT OF THIS LAB"
+                 data-meta="LAB 26-2BD · ASSIGNMENT 02 · 상태: 완료"
+                 data-detail="지금 보고 있는 이 웹사이트입니다. 다크 관측 모드와 라이트 모드 전환, 프로젝트 필터링, 상세 로그 모달, 반응형 레이아웃을 순수 HTML/CSS/JavaScript로 구현했습니다.">
+          <div class="card-top">
+            <span class="card-code">EXP-005</span>
+            <span class="badge badge-assignment">과제</span>
+          </div>
+          <div class="card-visual lab-visual" aria-hidden="true"><i></i><span>LAB</span></div>
+          <h3>관측실 웹사이트</h3>
+          <p class="card-en">THIS WEBSITE · HTML/CSS/JS</p>
+          <p class="card-desc">다크/라이트 모드, 필터, 모달을 갖춘 연구소 홈페이지 과제.</p>
+          <p class="card-tags">#web #responsive #theme</p>
+          <button class="card-btn" type="button">상세 로그 보기 →</button>
+        </article>
+
+        <article class="project-card" data-category="observation" tabindex="0"
+                 data-title="미확인 비행체 목격 기록 — UFO WATCH"
+                 data-meta="SECTOR 7G SKY WATCH · OBSERVATION 06 · 상태: 기록 중"
+                 data-detail="관측 구역 상공에서 목격된 미확인 비행체의 위치·밝기·이동 패턴을 기록하는 관측 일지입니다. 확정할 수 없는 현상은 ‘미확인’ 상태로 보존하며, 반복 목격 시 신호 분석 실험과 교차 검증합니다.">
+          <div class="card-top">
+            <span class="card-code">OBS-006</span>
+            <span class="badge badge-observation">관측</span>
+          </div>
+          <div class="card-visual ufo-visual" aria-hidden="true"><i class="ufo-body"></i><i class="ufo-beam"></i></div>
+          <h3>미확인 비행체 목격 기록</h3>
+          <p class="card-en">UFO WATCH LOG</p>
+          <p class="card-desc">상공 관측 일지. 위치·밝기·궤적을 기록하는 목격 아카이브.</p>
+          <p class="card-tags">#ufo #sky-watch #archive</p>
+          <button class="card-btn" type="button">상세 로그 보기 →</button>
+        </article>
+      </div>
+
+      <p id="empty-state" class="empty-state" hidden>이 구역에는 로그가 없습니다. 다른 카테고리를 선택해 보세요.</p>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section id="contact" class="section">
+      <p class="section-eyebrow">03 · CONTACT</p>
+      <h2 class="section-title">교신 채널 <span class="title-en">/ OPEN CHANNEL</span></h2>
+
+      <div class="contact-grid">
+        <div class="panel contact-info">
+          <h3>교신 수신 대기 중</h3>
+          <p>협업 제안, 과제 문의, 혹은 외계 신호 제보가 있다면 채널을 열어 주세요. 관측 일정에 따라 답장이 늦을 수 있습니다.</p>
+          <dl class="contact-list">
+            <div><dt>교신 주소</dt><dd>xeno-09@et-lab.example</dd></div>
+            <div><dt>관측 구역</dt><dd>Sector 7G · 지구 관측실</dd></div>
+            <div><dt>응답 시간</dt><dd>지구 시간 기준 24–72시간 이내</dd></div>
+          </dl>
+          <p class="channel-note">▶ 현재 채널 상태: <strong>OPEN</strong> (수신 가능)</p>
+        </div>
+
+        <form id="contact-form" class="panel contact-form" novalidate>
+          <label>
+            발신자 이름 *
+            <input type="text" name="sender" required placeholder="예: 지구인 방문자" autocomplete="name">
+          </label>
+          <label>
+            이메일 *
+            <input type="email" name="email" required placeholder="you@earth.example" autocomplete="email">
+          </label>
+          <label>
+            메시지 *
+            <textarea name="message" rows="5" required placeholder="교신할 내용을 입력하세요…"></textarea>
+          </label>
+          <button class="btn btn-primary" type="submit">교신 전송하기 →</button>
+          <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p><strong>외계인 연구소</strong> · EXTRATERRESTRIAL RESEARCH LAB</p>
+    <p>Researcher XENO-09 · Sector 7G Observatory · LAB 26-2BD</p>
+    <p class="footer-small">© 2026 Extraterrestrial Research Lab. 관측 기록은 무단 복제 시 신호가 소멸합니다.</p>
+  </footer>
+
+  <!-- ===== 상세 로그 모달 ===== -->
+  <div id="log-modal" class="modal-backdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button id="modal-close" class="modal-close" type="button" aria-label="닫기">×</button>
+      <p class="modal-eyebrow">EXPERIMENT LOG · 상세 로그</p>
+      <h3 id="modal-title"></h3>
+      <p id="modal-meta" class="modal-meta"></p>
+      <p id="modal-detail" class="modal-detail"></p>
+      <button id="modal-ok" class="btn btn-primary" type="button">로그 닫기</button>
+    </div>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
